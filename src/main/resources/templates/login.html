@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - PharmaStock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:{50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e'}}}}}</script>
+</head>
+<body class="bg-gradient-to-br from-primary-600 to-primary-800 min-h-screen flex items-center justify-center">
+<div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md">
+    <div class="text-center mb-8">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-primary-100 rounded-2xl mb-6">
+                <svg class="w-12 h-12 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900">PharmaStock</h1>
+            <p class="text-gray-600 mt-2">Connexion à votre espace</p>
+        </div>
+
+        <form th:action="@{/login}" method="post" class="space-y-6">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Utilisateur</label>
+                <input type="text" name="username" required
+                       class="mt-2 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                       placeholder="admin / pharma / caisse / client">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Mot de passe</label>
+                <input type="password" name="password" required
+                       class="mt-2 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+            </div>
+
+            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-lg transition shadow-lg hover:shadow-xl">
+                Se connecter
+            </button>
+        </form>
+
+        <!--<div class="mt-8 text-center text-sm text-gray-600">
+            <p><strong>Comptes de test :</strong></p>
+            <p class="mt-2">admin / admin123 → ADMIN</p>
+            <p>pharma / pharma123 → PHARMACIEN</p>
+            <p>caisse / caisse123 → CAISSIER</p>
+            <p>client / client123 → CLIENT</p>
+        </div>-->
+    </div>
+</div>
+</body>
+</html>

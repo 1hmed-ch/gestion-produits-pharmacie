@@ -6,6 +6,7 @@ import com.ahmedtp.gestionproduitspharmacie.repository.FournisseurRepository;
 import com.ahmedtp.gestionproduitspharmacie.repository.ProduitRepository;
 import com.ahmedtp.gestionproduitspharmacie.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -28,23 +29,15 @@ public class ProduitController {
     @Autowired
     private TagRepository tagRepository;
 
-    // Display all products
+
     @GetMapping
     public String listProduits(Model model) {
-        System.out.println("=== ProduitController.listProduits() CALLED ===");
         List<Produit> produits = produitRepository.findAll();
-        System.out.println("Found " + produits.size() + " products");
-
-        for (Produit p : produits) {
-            System.out.println("Product: " + p.getNom() + ", Category: " +
-                    (p.getCategorie() != null ? p.getCategorie().getNom() : "null"));
-        }
-
         model.addAttribute("produits", produits);
         return "produits/list";
     }
 
-    // Display product details
+
     @GetMapping("/{id}")
     public String viewProduit(@PathVariable Long id, Model model) {
         Produit produit = produitRepository.findById(id)
@@ -53,7 +46,8 @@ public class ProduitController {
         return "produits/view";
     }
 
-    // Show create product form
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIEN')")
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("produit", new Produit());
@@ -63,7 +57,8 @@ public class ProduitController {
         return "produits/form";
     }
 
-    // Show edit product form
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIEN')")
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
         Produit produit = produitRepository.findById(id)
@@ -75,14 +70,16 @@ public class ProduitController {
         return "produits/form";
     }
 
-    // Handle product form submission
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIEN')")
     @PostMapping("/save")
     public String saveProduit(@ModelAttribute Produit produit) {
         produitRepository.save(produit);
         return "redirect:/produits";
     }
 
-    // Delete product
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'PHARMACIEN')")
     @GetMapping("/delete/{id}")
     public String deleteProduit(@PathVariable Long id) {
         produitRepository.deleteById(id);

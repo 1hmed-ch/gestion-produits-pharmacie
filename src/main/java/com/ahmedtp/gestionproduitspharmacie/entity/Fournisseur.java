@@ -1,10 +1,14 @@
 package com.ahmedtp.gestionproduitspharmacie.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "fournisseur")
 public class Fournisseur {
@@ -30,19 +34,4 @@ public class Fournisseur {
         this.adresse = adresse;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-
-    public String getContact() { return contact; }
-    public void setContact(String contact) { this.contact = contact; }
-
-    public String getAdresse() { return adresse; }
-    public void setAdresse(String adresse) { this.adresse = adresse; }
-
-    public List<Produit> getProduits() { return produits; }
-    public void setProduits(List<Produit> produits) { this.produits = produits; }
 }

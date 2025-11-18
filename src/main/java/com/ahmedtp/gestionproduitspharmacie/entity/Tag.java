@@ -1,10 +1,14 @@
 package com.ahmedtp.gestionproduitspharmacie.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "tag")
 public class Tag {
@@ -18,20 +22,10 @@ public class Tag {
     @ManyToMany(mappedBy = "tags")
     private List<Produit> produits = new ArrayList<>();
 
-    // Constructors
     public Tag() {}
 
     public Tag(String libelle) {
         this.libelle = libelle;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getLibelle() { return libelle; }
-    public void setLibelle(String libelle) { this.libelle = libelle; }
-
-    public List<Produit> getProduits() { return produits; }
-    public void setProduits(List<Produit> produits) { this.produits = produits; }
 }

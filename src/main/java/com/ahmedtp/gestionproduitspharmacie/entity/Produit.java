@@ -1,12 +1,16 @@
 package com.ahmedtp.gestionproduitspharmacie.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "produit")
 public class Produit {
@@ -43,7 +47,6 @@ public class Produit {
     )
     private List<Tag> tags = new ArrayList<>();
 
-    // Constructors
     public Produit() {}
 
     public Produit(String nom, String description, BigDecimal prix, String codeBarre, LocalDate dateExpiration) {
@@ -54,34 +57,4 @@ public class Produit {
         this.dateExpiration = dateExpiration;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    public BigDecimal getPrix() { return prix; }
-    public void setPrix(BigDecimal prix) { this.prix = prix; }
-
-    public String getCodeBarre() { return codeBarre; }
-    public void setCodeBarre(String codeBarre) { this.codeBarre = codeBarre; }
-
-    public LocalDate getDateExpiration() { return dateExpiration; }
-    public void setDateExpiration(LocalDate dateExpiration) { this.dateExpiration = dateExpiration; }
-
-    public Categorie getCategorie() { return categorie; }
-    public void setCategorie(Categorie categorie) { this.categorie = categorie; }
-
-    public Fournisseur getFournisseur() { return fournisseur; }
-    public void setFournisseur(Fournisseur fournisseur) { this.fournisseur = fournisseur; }
-
-    public DetailProduit getDetailProduit() { return detailProduit; }
-    public void setDetailProduit(DetailProduit detailProduit) { this.detailProduit = detailProduit; }
-
-    public List<Tag> getTags() { return tags; }
-    public void setTags(List<Tag> tags) { this.tags = tags; }
 }

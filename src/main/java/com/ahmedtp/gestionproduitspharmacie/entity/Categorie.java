@@ -1,10 +1,14 @@
 package com.ahmedtp.gestionproduitspharmacie.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "categorie")
 public class Categorie {
@@ -20,7 +24,6 @@ public class Categorie {
     @OneToMany(mappedBy = "categorie", cascade = CascadeType.ALL)
     private List<Produit> produits = new ArrayList<>();
 
-    // Constructors
     public Categorie() {}
 
     public Categorie(String nom, String description) {
@@ -28,16 +31,4 @@ public class Categorie {
         this.description = description;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    public List<Produit> getProduits() { return produits; }
-    public void setProduits(List<Produit> produits) { this.produits = produits; }
 }

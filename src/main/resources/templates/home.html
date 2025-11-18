@@ -1,103 +1,44 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
-<head>
-    <title>Accueil - Gestion Stock</title>
-</head>
-<body>
-<div th:fragment="content">
-    <!-- Hero Section -->
-    <div class="text-center mb-12">
-        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl shadow-lg mb-6">
-            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-            </svg>
-        </div>
-        <h1 class="text-5xl font-bold text-gray-900 mb-4">PharmaStock</h1>
-        <p class="text-xl text-gray-600">Système de gestion de stock pour pharmacie</p>
-    </div>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-    <!-- Feature Cards -->
-    <div class="grid md:grid-cols-3 gap-6 mb-12">
-        <!-- Products Card -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div class="p-8">
-                <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-2">Gestion des Produits</h3>
-                <p class="text-gray-600 mb-4">Ajouter, modifier et supprimer des produits pharmaceutiques</p>
-                <a th:href="@{/produits}" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700">
-                    Voir les produits
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
-            </div>
+<th:block th:fragment="content">
+
+    <div class="py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">
+                Bienvenue, <span sec:authentication="name" class="text-primary-600 font-bold"></span> !
+            </h1>
+            <p class="text-xl text-gray-600">Gestion de stock de pharmacie - PharmaStock</p>
         </div>
 
-        <!-- Categories Card -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div class="p-8">
-                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-2">Catégories & Tags</h3>
-                <p class="text-gray-600 mb-4">Organiser les produits par catégories et étiquettes</p>
-                <a th:href="@{/api/categories}" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700">
-                    API Catégories
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto px-4">
+            <div sec:authorize="hasRole('ADMIN')"
+                 class="bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl p-8 text-white shadow-2xl transform hover:scale-105 transition">
+                <h3 class="text-2xl font-bold mb-4">Administration</h3>
+                <a href="/admin/users" class="block mt-6 text-white underline hover:no-underline text-lg">Gérer les utilisateurs</a>
             </div>
-        </div>
+            <div sec:authorize="hasAnyRole('ADMIN', 'PHARMACIEN')"
+                 class="bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl p-8 text-white shadow-2xl transform hover:scale-105 transition">
+                <h3 class="text-2xl font-bold mb-4">Gestion du Stock</h3>
+                <p class="opacity-90 mb-6">Ajouter, modifier, supprimer les médicaments</p>
+                <a href="/produits" class="block mt-4 text-white underline hover:no-underline text-lg">Accéder aux produits</a>
+            </div>
+            <div sec:authorize="hasRole('CAISSIER')"
+                 class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white shadow-2xl transform hover:scale-105 transition">
+                <h3 class="text-2xl font-bold mb-4">Caisse</h3>
+                <p class="opacity-90 mb-6">Enregistrer les ventes du jour</p>
+                <a href="/ventes" class="block mt-4 text-white underline hover:no-underline text-lg">Ouvrir la caisse</a>
+            </div>
+            <div class="bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl p-8 text-white shadow-2xl transform hover:scale-105 transition">
+                <h3 class="text-2xl font-bold mb-4">Catalogue Public</h3>
+                <p class="opacity-90 mb-6">Consulter tous les médicaments disponibles</p>
+                <a href="/produits" class="block mt-4 text-white underline hover:no-underline text-lg">Voir le catalogue</a>
+            </div>
 
-        <!-- Suppliers Card -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-            <div class="p-8">
-                <div class="w-16 h-16 bg-amber-100 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-2">Fournisseurs</h3>
-                <p class="text-gray-600 mb-4">Gérer les fournisseurs et leurs informations</p>
-                <a th:href="@{/api/fournisseurs}" class="inline-flex items-center text-amber-600 font-semibold hover:text-amber-700">
-                    API Fournisseurs
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
-            </div>
         </div>
     </div>
 
-    <!-- Statistics -->
-    <div class="bg-white rounded-xl shadow-md p-8">
-        <h2 class="text-2xl font-bold text-gray-900 mb-6">Statistiques</h2>
-        <div class="grid md:grid-cols-4 gap-6">
-            <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg p-6 text-white">
-                <div class="text-4xl font-bold mb-2" th:text="${@produitRepository.count()}">5</div>
-                <div class="text-primary-100">Produits</div>
-            </div>
-            <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-6 text-white">
-                <div class="text-4xl font-bold mb-2" th:text="${@categorieRepository.count()}">4</div>
-                <div class="text-green-100">Catégories</div>
-            </div>
-            <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg p-6 text-white">
-                <div class="text-4xl font-bold mb-2" th:text="${@fournisseurRepository.count()}">4</div>
-                <div class="text-amber-100">Fournisseurs</div>
-            </div>
-            <div class="bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-lg p-6 text-white">
-                <div class="text-4xl font-bold mb-2" th:text="${@tagRepository.count()}">5</div>
-                <div class="text-cyan-100">Tags</div>
-            </div>
-        </div>
-    </div>
-</div>
-</body>
+</th:block>
+
 </html>

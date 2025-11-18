@@ -1,77 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion de Stock Pharmacie</title>
+    <title th:text="${title} ?: 'PharmaStock'">PharmaStock</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
-                        }
-                    }
-                }
-            }
+            theme: { extend: { colors: { primary: {50:'#f0f9ff',100:'#e0f2fe',500:'#0ea5e9',600:'#0284c7',700:'#0369a1'} } } }
         }
     </script>
 </head>
 <body class="bg-gray-50 min-h-screen flex flex-col">
-<!-- Navigation -->
+
 <nav class="bg-gradient-to-r from-primary-600 to-primary-700 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex items-center">
-                <a href="/" class="flex items-center space-x-2 text-white hover:text-primary-100 transition-colors">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                    </svg>
-                    <span class="text-xl font-bold">PharmaStock</span>
-                </a>
-            </div>
-            <div class="flex items-center space-x-1">
-                <a href="/" class="px-4 py-2 rounded-md text-white hover:bg-primary-500 transition-colors">
-                    Accueil
-                </a>
-                <a href="/produits" class="px-4 py-2 rounded-md text-white hover:bg-primary-500 transition-colors">
-                    Produits
-                </a>
-                <a href="/api/produits" class="px-4 py-2 rounded-md text-white hover:bg-primary-500 transition-colors">
-                    API Produits
-                </a>
+        <div class="flex justify-between h-16 items-center">
+            <a href="/" class="flex items-center space-x-3 text-white">
+                <span class="text-2xl font-bold">PharmaStock</span>
+            </a>
+            <div class="flex items-center space-x-8">
+                <a href="/" class="text-white hover:bg-primary-500 px-4 py-2 rounded-md transition">Accueil</a>
+                <a href="/produits" class="text-white hover:bg-primary-500 px-4 py-2 rounded-md transition">Produits</a>
+                <form th:action="@{/logout}" method="post" class="inline">
+                    <button type="submit" class="text-white bg-red-600 hover:bg-red-700 px-6 py-2 rounded-md transition font-medium">
+                        Déconnexion (<span sec:authentication="name">user</span>)
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 </nav>
 
-<!-- Main Content -->
 <main class="flex-grow">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div th:fragment="content">
-            <h1 class="text-3xl font-bold text-gray-900">Bienvenue</h1>
-        </div>
+        <div th:replace="${content}"></div>   <!-- Ligne magique ! -->
     </div>
 </main>
 
-<!-- Footer -->
-<footer class="bg-white border-t border-gray-200 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <p class="text-center text-gray-500 text-sm">
-            Gestion de Stock Pharmacie - Spring Boot & MySQL
-        </p>
-    </div>
+<footer class="bg-white border-t py-6 text-center text-gray-600">
+    © 2025 PharmaStock - ENSA FES - Ahmed Chakhmmani
 </footer>
 </body>
 </html>
